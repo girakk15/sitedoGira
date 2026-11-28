@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liberação em Atletas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: esportivo, noturno, calmo — uma coisa de cada vez
+   IDEA: plataforma de aulas em vidro sobre uma noite azul, com luz só onde está a ação
+   PICTURE: foto da terapia no joelho no topo; player + lista de ensinamentos em painéis de vidro
+   COLOUR and TYPE: azul-marinho #060b17, azul elétrico #3d9bff com brilho, Figtree 800
+   LAYOUT: grade única de 1360px; player e lista começam na mesma linha; empilha abaixo de 960px */
+:root{color-scheme:dark;--bg:#060b17;--ink:#f2f5fb;--mute:#9aa6bf;--soft:#c6cfe0;--acc:#3d9bff;--acc2:#1f6fe0;--done:#3ccf8e;
+ --glass:rgba(17,29,54,.55);--glass2:rgba(22,38,70,.6);--edge:rgba(160,190,255,.14);--edge2:rgba(160,190,255,.24);
+ --glow:0 0 0 1px rgba(61,155,255,.5),0 4px 14px -6px rgba(61,155,255,.6);--r:16px;--max:1360px}
+*{box-sizing:border-box;min-width:0}
+button,input{font-family:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(600px 420px at 8% 4%,rgba(47,139,255,.22),transparent 70%),
+ radial-gradient(700px 500px at 92% 60%,rgba(31,111,224,.16),transparent 70%),
+ radial-gradient(500px 400px at 30% 100%,rgba(61,155,255,.10),transparent 70%)}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 60px -30px rgba(0,0,0,.8)}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .photo{position:absolute;inset:0 0 0 auto;width:min(58%,960px);background:url(hero.jpg) center/cover no-repeat}
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(6,11,23,.8) 20%,rgba(6,11,23,.2) 58%,rgba(6,11,23,0) 82%),linear-gradient(0deg,var(--bg) 2%,rgba(6,11,23,0) 40%)}
+.wave{position:absolute;pointer-events:none}
+.wave.a{left:-50px;top:-30px;width:min(30vw,400px)}
+.wave.b{right:0;bottom:0;width:min(62vw,820px)}
+.pagewave{position:fixed;left:-40px;bottom:-30px;width:min(34vw,420px);z-index:-1;pointer-events:none;opacity:.8}
+
+.hero .wrap{position:relative;padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(72px,8vw,112px)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border-radius:999px;font-weight:600;font-size:14px;line-height:1.3;white-space:nowrap;max-width:100%;color:#e3eeff;background:linear-gradient(90deg,rgba(31,111,224,.42),rgba(31,111,224,.12))!important;border:1px solid rgba(91,170,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 18px rgba(61,155,255,.18),0 0 26px -8px rgba(61,155,255,.7)!important}
+.pill i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--acc2);box-shadow:var(--glow)}
+h1{font-weight:800;font-size:clamp(36px,5.4vw,68px);line-height:1.02;margin:24px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h1 .acc{color:var(--acc);text-shadow:0 0 28px rgba(61,155,255,.55),0 0 2px rgba(61,155,255,.6)}
+.by{font-size:clamp(18px,2vw,22px);font-weight:600;color:#cfe3ff;margin:0 0 16px}
+.lead{color:var(--soft);max-width:560px;margin:0;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px}
+.stat{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--soft)}
+.stat b{color:var(--ink)}
+.stat svg{color:var(--acc);flex:none;filter:drop-shadow(0 0 6px rgba(61,155,255,.7))}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:5;margin-top:-36px;padding-top:8px}
+.tabbar{display:flex;gap:8px;padding:0 12px;border-radius:14px}
+.tab{position:relative;appearance:none;background:none;border:0;color:var(--mute);font:600 15px Figtree,sans-serif;display:inline-flex;align-items:center;gap:9px;padding:0 20px;min-height:56px;cursor:pointer;transition:color .2s}
+.tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;border-radius:3px;background:transparent;transition:background .2s,box-shadow .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:#fff}
+.tab[aria-selected=true]::after{background:var(--acc);box-shadow:0 0 14px 1px rgba(61,155,255,.85)}
+.tab[aria-selected=true] svg{color:#fff;filter:drop-shadow(0 0 6px rgba(61,155,255,.9))}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* grid */
+main{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:32px;padding-top:32px;padding-bottom:96px;align-items:start}
+.panel[hidden]{display:none}
+.stage{padding:8px}
+.screen{background:#03060d;border-radius:11px;overflow:hidden;height:min(62vh,600px);display:flex}
+video{width:100%;height:100%;object-fit:contain;background:#03060d;display:block}
+.now{padding:28px 0 0}
+.kicker{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--acc);font-weight:700;margin:0 0 10px}
+.kicker .sep{width:4px;height:4px;border-radius:50%;background:var(--edge2)}
+.kicker .m{color:var(--mute);font-weight:600}
+.trow{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+h2{font-weight:800;font-size:clamp(24px,2.4vw,30px);line-height:1.12;margin:0 0 10px;text-wrap:balance}
+.mark{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--edge2);background:transparent;color:var(--soft);font-weight:600;font-size:14px;cursor:pointer;transition:all .2s}
+.mark:hover{border-color:var(--acc);color:#fff}
+.mark.on{border-color:rgba(60,207,142,.6);color:var(--done);background:rgba(60,207,142,.08)}
+.desc{color:var(--mute);margin:0 0 24px;max-width:64ch}
+.keys{padding:20px 24px}
+.keys h3{margin:0 0 14px;font-size:13px;font-weight:700;color:var(--acc)}
+.keys ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.keys li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--soft)}
+.keys li::before{content:"";width:8px;height:8px;margin:8px 0 0 6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px rgba(61,155,255,.9)}
+.keys .more{margin-top:12px;background:none;border:0;color:var(--acc);font-weight:600;font-size:14px;cursor:pointer;padding:6px 0;min-height:36px}
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-top:24px}
+.btn{font:600 15px Figtree,sans-serif;min-height:52px;padding:0 20px;border-radius:12px;border:1px solid var(--edge2);background:var(--glass);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s;text-align:left}
+.btn:hover:not([disabled]){border-color:var(--acc)}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.pri{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(180deg,#2c7ff2,#1b60d2);border-color:rgba(140,195,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px -8px rgba(40,120,240,.75)}
+.btn.pri:hover:not([disabled]){background:linear-gradient(180deg,#3489f7,#1f68dc);border-color:rgba(160,205,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px -8px rgba(40,120,240,.85)}
+.btn.pri small{display:block;font-weight:500;font-size:12.5px;color:#cfe0ff}
+.btn.pri .nt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+/* sidebar */
+aside{position:sticky;top:88px;max-height:calc(100vh - 104px);display:flex;flex-direction:column;overflow:hidden}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 12px;padding:20px 20px 18px;border-bottom:1px solid var(--edge)}
+.sh b{font-size:17px;font-weight:700}
+.sh .pct{font-size:13px;color:var(--mute)}
+.sh .bar{grid-column:1/-1;height:5px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden}
+.sh .bar i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 12px rgba(61,155,255,.9);border-radius:5px;transition:width .5s}
+#side{overflow:auto;padding:10px;flex:1;scrollbar-width:thin;scrollbar-color:#2a3a5e transparent}
+.ens{border-radius:12px;transition:background .2s}
+.ens.open{background:rgba(255,255,255,.03)}
+.eh{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:14px 12px;background:none;border:0;color:var(--ink);font:700 15px/1.3 Figtree,sans-serif;text-align:left;cursor:pointer;min-height:56px;border-radius:12px}
+.eh:hover{background:rgba(255,255,255,.04)}
+.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:rgba(61,155,255,.16);color:#cfe3ff;box-shadow:inset 0 0 0 1px rgba(61,155,255,.4)}
+.ens.cur .num{background:var(--acc2);color:#fff;box-shadow:var(--glow)}
+.ens.full .num{background:var(--done);color:#062014;box-shadow:none}
+.eh small{display:block;font-weight:500;color:var(--mute);font-size:12.5px;margin-top:3px}
+.chev{transition:transform .25s;color:var(--mute)}
+.ens.open .chev{transform:rotate(180deg)}
+.ls{list-style:none;margin:0;padding:2px 6px 10px;display:none}
+.ens.open .ls{display:block}
+.ls a{display:grid;grid-template-columns:22px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:10px 12px;margin:2px 0;border-radius:10px;color:var(--soft);text-decoration:none;min-height:46px;font-size:14.5px;line-height:1.3;transition:background .15s}
+.ls a:hover{background:rgba(255,255,255,.05);color:#fff}
+.ls .st{width:20px;height:20px;border-radius:50%;border:1.5px solid #55637f;display:grid;place-items:center;justify-self:center}
+.ls a.ok .st{border-color:var(--done);background:var(--done)}
+.ls a.ok .st svg{display:block}.ls .st svg{display:none}
+.ls .d{font-size:13px;color:var(--mute);text-align:right}
+.ls a.on{background:linear-gradient(90deg,#2a76e8,#1d5cc6);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(120,185,255,.35)}
+.ls a.on .st{border-color:#fff;background:rgba(255,255,255,.2)}
+.ls a.on .d{color:#e6efff}
+.sf{border-top:1px solid var(--edge);padding:12px 20px}
+label.auto{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);min-height:44px;cursor:pointer}
+.sw{position:relative;width:40px;height:24px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:999px;background:#2a3550;transition:background .2s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+span{background:var(--acc2)}
+.sw input:checked+span::after{transform:translateX(16px)}
+.sw input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+/* sobre */
+#p-s{padding:32px 0 96px}
+.about{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(24px,4vw,48px)}
+.about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block;border:2px solid rgba(61,155,255,.7)}
+.about h2{margin-bottom:2px}
+.about .role{color:var(--acc);font-weight:600;margin:0 0 20px}
+.about p{color:var(--soft);max-width:64ch}
+.credit{margin-top:24px;padding:16px 18px;border-left:3px solid var(--acc);background:rgba(61,155,255,.08);border-radius:0 12px 12px 0;color:#dfe6f3;max-width:64ch}
+.small{font-size:13.5px;color:var(--mute);margin-top:18px}
+footer{border-top:1px solid var(--edge);padding:28px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:760px){.pill{font-size:12.5px}}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr);gap:40px}aside{position:static;max-height:none}#side{overflow:visible}.hero .photo{width:100%;opacity:.3}.screen{height:min(62vh,560px)}}
+@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:200px}.tabbar{width:100%}.tab{flex:1;justify-content:center;padding:0 8px;font-size:14px;white-space:nowrap;gap:6px}.lead{font-size:16px}.trow{flex-direction:column;gap:6px}.trow .mark{margin-bottom:10px}.nav{grid-template-columns:auto minmax(0,1fr)}.stage{padding:6px}main{padding-top:20px;padding-bottom:64px}.now{padding-top:24px}.keys{padding:18px 18px}.stats{margin-top:22px}h1{margin-top:20px}#p-s{padding:20px 0 64px}footer{font-size:13px;padding:24px 0 32px}.hero .wrap{padding-bottom:64px}.tabs{margin-top:-28px}.wave.b{width:420px}.pill{white-space:normal;align-items:center}.stats{gap:10px 20px;font-size:14px}.pagewave{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg class="pagewave" viewBox="0 0 420 520" aria-hidden="true"><defs><linearGradient id="wp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a7cf0" stop-opacity=".75"/><stop offset=".7" stop-color="#123a86" stop-opacity=".25"/><stop offset="1" stop-color="#0a1f4d" stop-opacity="0"/></linearGradient></defs>
+ <path d="M0 520V90C50 190 110 290 230 370 300 417 370 460 420 520Z" fill="url(#wp)"/></svg>
+<header class="hero">
+ <div class="photo" role="img" aria-label="Terapeuta fazendo terapia manual no joelho"></div>
+ <svg class="wave a" viewBox="0 0 600 520" aria-hidden="true"><defs>
+  <linearGradient id="wa1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a7cf0" stop-opacity=".95"/><stop offset=".55" stop-color="#123a86" stop-opacity=".55"/><stop offset="1" stop-color="#0a1f4d" stop-opacity="0"/></linearGradient>
+  <linearGradient id="wa2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6cb8ff" stop-opacity=".9"/><stop offset="1" stop-color="#2a7cf0" stop-opacity="0"/></linearGradient>
+  <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <path d="M0 0H560C500 70 410 120 300 160 180 205 80 270 0 400Z" fill="url(#wa1)" opacity=".55"/>
+  <path d="M0 0H330C285 65 215 105 140 140 75 170 30 210 0 260Z" fill="url(#wa2)" opacity=".55"/></svg>
+ <svg class="wave b" viewBox="0 0 820 340" aria-hidden="true"><defs>
+  <linearGradient id="wb1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a1f4d" stop-opacity="0"/><stop offset=".45" stop-color="#16469c" stop-opacity=".55"/><stop offset="1" stop-color="#2a7cf0" stop-opacity=".95"/></linearGradient>
+  <linearGradient id="wb2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a7cf0" stop-opacity="0"/><stop offset=".6" stop-color="#3d9bff" stop-opacity=".7"/><stop offset="1" stop-color="#7cc4ff" stop-opacity=".95"/></linearGradient>
+  <filter id="gl2" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+  <path d="M820 20C760 120 660 200 520 255 400 302 230 330 0 340H820Z" fill="url(#wb1)"/>
+  <path d="M820 150C775 215 705 262 610 296 545 319 470 333 390 340H820Z" fill="url(#wb2)" opacity=".85"/></svg>
+ <div class="wrap">
+  <span class="pill glass"><i><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z" fill="#fff"/></svg></i>Reforço da Aula Oferecida aos participantes da Ação de Recovery da Corrida LevinRun</span>
+  <h1>LIBERAÇÃO EM <span class="acc">ATLETAS</span></h1>
+  <p class="by">Com prof. Rafael Gonzalez</p>
+  <p class="lead">Da teoria da fáscia à prática no pé, perna, joelho, coxa, quadril, lombar e pelve.</p>
+  <div class="stats">
+   <span class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span><b id="nm"></b> ensinamentos</span></span>
+   <span class="stat"><svg width="20" height="18" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1.5" y="4" width="16" height="14" rx="2.5"/><path d="M17.5 9.5l6-3.5v10l-6-3.5"/></svg><span><b id="na"></b> aulas</span></span>
+   <span class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></svg><span><b id="tot"></b></span></span>
+  </div>
+ </div>
+</header>
+<div class="tabs"><div class="wrap">
+ <div class="tabbar glass" role="tablist">
+  <button class="tab" role="tab" id="tab-c" aria-selected="true" aria-controls="p-c"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>Conteúdo</button>
+  <button class="tab" role="tab" id="tab-s" aria-selected="false" aria-controls="p-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Sobre o professor</button>
+ </div>
+</div></div>
+<div class="wrap">
+ <main class="panel" id="p-c" role="tabpanel" aria-labelledby="tab-c">
+  <section>
+   <div class="stage glass"><div class="screen"><video id="vid" controls playsinline preload="metadata"></video></div></div>
+   <div class="now">
+    <p class="kicker"><span id="kE"></span><span class="sep"></span><span class="m" id="kA"></span></p>
+    <div class="trow"><h2 id="ttl"></h2><button class="mark" id="mark"></button></div>
+    <p class="desc" id="dsc"></p>
+    <div class="keys glass"><h3>Pontos-chave</h3><ul id="keys"></ul><button class="more" id="more" hidden></button></div>
+    <div class="nav">
+     <button class="btn" id="prev" aria-label="Aula anterior">← Anterior</button>
+     <button class="btn pri" id="next"><span class="nt"><small>Próxima aula</small><span id="nextT"></span></span><span aria-hidden="true">→</span></button>
+    </div>
+   </div>
+  </section>
+  <aside class="glass" aria-label="Ensinamentos">
+   <div class="sh"><b>Ensinamentos</b><span class="pct" id="pct"></span><div class="bar"><i id="pbar"></i></div></div>
+   <div id="side"></div>
+   <div class="sf"><label class="auto">Tocar a próxima automaticamente<span class="sw"><input type="checkbox" id="auto" checked><span></span></span></label></div>
+  </aside>
+ </main>
+ <section class="panel" id="p-s" role="tabpanel" aria-labelledby="tab-s" hidden>
+  <div class="about glass">
+   <img src="prof.jpg" alt="Professor Rafael Gonzalez">
+   <div>
+    <h2>Prof. Rafael Gonzalez</h2>
+    <p class="role">Autor de todo o conteúdo destes ensinamentos</p>
+    <p>Todas as técnicas, explicações e demonstrações deste material são do professor Rafael Gonzalez, gravadas durante a aula oferecida aos participantes da Ação de Recovery da Corrida LevinRun.</p>
+    <p>Ele parte da teoria da liberação miofascial — a fáscia como o tecido que conecta todo o corpo, a direção das fibras, a força lenta e o respeito ao paciente — e leva para a prática na coxa, no quadril, na perna, no pé, na lombar e na pelve.</p>
+    <div class="credit"><b>Créditos:</b> conteúdo, técnicas e ensino — Prof. Rafael Gonzalez. Este material é um reforço da aula e não substitui a orientação presencial do professor.</div>
+    <p class="small">As gravações foram feitas pelo celular em sala. O áudio passou por redução de ruído com IA e os cortes mantêm apenas as falas do professor.</p>
+   </div>
+  </div>
+ </section>
+</div>
+<footer><div class="wrap">Liberação em Atletas · Com prof. Rafael Gonzalez · Reforço da aula da Ação de Recovery da Corrida LevinRun</div></footer>
+<script>
+{
+const M=[
+ {
+  "t": "Teoria da liberação miofascial",
+  "d": "A aula teórica gravada em áudio, dividida em 10 partes. Ouça antes da prática.",
+  "a": [
+   {
+    "id": "t01",
+    "dur": 222,
+    "t": "Fáscia: o tecido que conecta o corpo",
+    "d": "O que é a fáscia e por que a dor raramente está só onde dói.",
+    "k": [
+     "Fáscia vem do latim “banda”: um tecido contínuo que liga osso, tendão, músculo, vasos e nervos.",
+     "Pericárdio, pleura e peritônio também são fáscias.",
+     "Tensão contínua, como a do estresse, tensiona as fáscias a longo prazo.",
+     "A área da dor é só a localização: trate o conjunto, não só o ponto."
+    ]
+   },
+   {
+    "id": "t02",
+    "dur": 218,
+    "t": "Camadas da fáscia e avaliação pela pele",
+    "d": "Superficial, profunda e visceral — e como sentir a restrição com as mãos.",
+    "k": [
+     "Superficial: fibroelástica e aderida à pele. Profunda: envolve os músculos, é o alvo da liberação. Visceral: recobre os órgãos.",
+     "Para avaliar, com o paciente relaxado, desloque a pele em várias direções e compare os lados.",
+     "O tecido tensionado não desliza igual: quem não aceita o movimento é onde você trabalha.",
+     "Na região lombopélvica a fáscia profunda se liga à visceral."
+    ]
+   },
+   {
+    "id": "t03",
+    "dur": 146.2,
+    "t": "O corpo como unidade: cadeias musculares",
+    "d": "O princípio da osteopatia aplicado à terapia manual.",
+    "k": [
+     "Trate o paciente como um todo: “não é o joelho, é o ser humano”.",
+     "As cadeias musculares se conectam e se cruzam; uma disfunção distante pode gerar dor no ombro.",
+     "Uma cadeia posterior bem trabalhada ajuda no equilíbrio."
+    ]
+   },
+   {
+    "id": "t04",
+    "dur": 212.5,
+    "t": "Aderências e o mito da liberação que dói",
+    "d": "Por que a fáscia precisa deslizar e por que paciente gemendo na maca é sinal de técnica errada.",
+    "k": [
+     "A substância fundamental (ácido hialurônico, proteoglicanos) é o que deixa a fáscia deslizar.",
+     "Tecido tenso não desliza e limita a função, às vezes em outro local.",
+     "Liberação é massagem profunda e pode incomodar, mas não deve fazer o paciente sofrer.",
+     "Dor gera contração — e você quer a fáscia fluida, não tensa."
+    ]
+   },
+   {
+    "id": "t05",
+    "dur": 150.9,
+    "t": "Objetivos da liberação e o que diz a evidência",
+    "d": "Para que serve a técnica e o que já foi mostrado em estudos.",
+    "k": [
+     "Objetivos: quebrar aderências, reduzir a dor e restabelecer a amplitude de movimento.",
+     "Só de alongar você já traciona e libera a fáscia — é o que as mãos fazem na técnica.",
+     "Estudos com ultrassom mostram as fibras voltando a deslizar depois da liberação."
+    ]
+   },
+   {
+    "id": "t06",
+    "dur": 358.3,
+    "t": "Compressão, tração e direção das fibras",
+    "d": "O princípio mecânico da técnica e como escolher a direção.",
+    "k": [
+     "O corpo funciona em compressão e tração: coração, pulmão, músculo.",
+     "A técnica básica é tracionar o tecido: uma mão estabiliza, a outra aplica tensão longitudinal.",
+     "Siga a direção das fibras: o peitoral maior é convergente; o quadrado lombar é longitudinal.",
+     "A estrutura determina a função. E você não precisa liberar tudo: avalie e trate o que o caso pede."
+    ]
+   },
+   {
+    "id": "t07",
+    "dur": 193.1,
+    "t": "Força lenta, área × pressão e a regra nº 1",
+    "d": "Quanto apertar, com que parte da mão e como começar o toque.",
+    "k": [
+     "A fáscia não cede a força rápida e intensa (isso é ativação muscular); cede a força lenta e moderada.",
+     "Quanto menor a área, maior a pressão — o exemplo do prego.",
+     "Regiões sensíveis (gastrocnêmio, tensor da fáscia lata, trapézio) irritam com área pequena sem aviso.",
+     "Regra nº 1: comunicar o corpo — comece tocando com área grande e pouca pressão."
+    ]
+   },
+   {
+    "id": "t08",
+    "dur": 202.1,
+    "t": "Como começar: mão quente, creme e 20 segundos",
+    "d": "O passo a passo do primeiro contato e o melhor momento para a técnica.",
+    "k": [
+     "Aqueça as mãos e use pouco creme.",
+     "Fique cerca de 20 segundos no tecido, aumentando a pressão aos poucos, ganhando a confiança do paciente.",
+     "Sinta o tecido se abrindo para você.",
+     "Faça depois do exercício, não antes: antes tira força do paciente."
+    ]
+   },
+   {
+    "id": "t09",
+    "dur": 247.4,
+    "t": "Contraindicações e efeitos da liberação",
+    "d": "Quando não fazer e o que a técnica provoca no corpo.",
+    "k": [
+     "Evite: infecção ou febre, linfedema (exceto drenagem linfática), inflamação aguda e edema traumático recente.",
+     "Também: alterações de coagulação, hematoma, ferida ou fratura, pele hipersensível e articulação em crise inflamatória.",
+     "Efeitos: relaxamento, bem-estar, menos ansiedade e ativação do sistema parassimpático.",
+     "Há estudos sobre liberação de endorfinas e efeito neuromodulador na função muscular."
+    ]
+   },
+   {
+    "id": "t10",
+    "dur": 108.2,
+    "t": "Pontos-gatilho e o livro de consulta",
+    "d": "Como usar um atlas de pontos-gatilho no atendimento.",
+    "k": [
+     "Ponto-gatilho: ponto doloroso que irradia dor para outra região.",
+     "Use um atlas: parta da dor que o paciente relata para achar o ponto (o “x”) e a área de irradiação."
+    ]
+   }
+  ]
+ },
+ {
+  "t": "Fundamentos do toque",
+  "d": "Como preparar o paciente, quanto apertar e em que direção deslizar.",
+  "a": [
+   {
+    "id": "m1a1",
+    "dur": 49.9,
+    "t": "Preparação e deslizamento no quadríceps",
+    "d": "O primeiro contato: creme, palma da mão e um deslizamento lento num grupo muscular grande.",
+    "k": [
+     "Palma da mão: área maior, menor pressão.",
+     "Hidrate a mão e espalhe o creme no paciente antes, sem pressão.",
+     "Aperte uma área grande e deslize devagar.",
+     "Desliza para baixo, aperta e volta para cima."
+    ]
+   },
+   {
+    "id": "m1a2",
+    "dur": 34.1,
+    "t": "Direção do deslizamento: lateral, intermédia e medial",
+    "d": "A coxa trabalhada em faixas, mudando a posição da mão em cada uma.",
+    "k": [
+     "Comece pela faixa lateral, depois a intermédia e por fim a medial.",
+     "Repare como a mão muda de posição a cada faixa.",
+     "Mantenha sempre o mesmo sentido do movimento."
+    ]
+   },
+   {
+    "id": "m1a3",
+    "dur": 10.7,
+    "t": "O que é liberação",
+    "d": "A definição prática que o professor usa em todos os ensinamentos.",
+    "k": [
+     "Traciona a pele.",
+     "Amassa.",
+     "Empurra lentamente."
+    ]
+   },
+   {
+    "id": "m1a4",
+    "dur": 154.4,
+    "t": "Privacidade do paciente e comprimir, amassar, deslizar",
+    "d": "Pouco creme, respeito às áreas íntimas, aviso antes do toque e a sequência da liberação na coxa.",
+    "k": [
+     "Pouco creme: se a mão desliza demais vira carinho; você quer alongar e tracionar a fáscia.",
+     "Entenda onde o músculo se insere e deslize em direção à inserção.",
+     "Perto de áreas íntimas, nunca invada: posicione a mão pela lateral e explique antes que vai fazer uma liberação.",
+     "Avise o corpo que vai tocar. Depois: comprime, amassa e desliza.",
+     "Em grupos grandes como o quadríceps dá para ganhar mais pressão."
+    ]
+   }
+  ]
+ },
+ {
+  "t": "Pé, perna e joelho",
+  "d": "Do pé ao joelho: área de contato, compartimentos da perna, cuidados com a fíbula e a patela.",
+  "a": [
+   {
+    "id": "m3a6",
+    "dur": 16.9,
+    "t": "Pé: aumentar e diminuir a área de contato",
+    "d": "Começar com a mão inteira e ir concentrando a pressão.",
+    "k": [
+     "Comece com a mão, aumentando a área.",
+     "Depois vá diminuindo a área de contato.",
+     "Deslize sempre no mesmo sentido."
+    ]
+   },
+   {
+    "id": "m3a5b",
+    "dur": 72.6,
+    "t": "Grupos musculares pequenos: dedos ou polegares",
+    "d": "Prática guiada: em grupos pequenos e sensíveis, trocar a palma pelos dedos ou pelos polegares.",
+    "k": [
+     "Grupo muscular pequeno e sensível pede uma área de contato menor.",
+     "Use as mãos com os dedos ou os polegares — o professor mostra os dois.",
+     "Envolva bem a região e escolha a forma em que você fica mais confortável."
+    ]
+   },
+   {
+    "id": "m3a2",
+    "dur": 35.5,
+    "t": "Amassamento com hipotenar e tração da pele",
+    "d": "Uma técnica que o professor desenvolveu com o tempo: amassar com a área “fofa” da mão e tracionar a pele.",
+    "k": [
+     "Amasse com a região hipotenar.",
+     "Abrace o músculo, não o osso.",
+     "Variação: só tracionar e seguir. Ele prefere a primeira, que mantém o estímulo na perna."
+    ]
+   },
+   {
+    "id": "m3a3",
+    "dur": 34.4,
+    "t": "Deslizamento profundo com punho cerrado",
+    "d": "Pressão profunda usando o punho e o peso do tronco.",
+    "k": [
+     "Alongue, segure e entre com o punho cerrado, latero-medial.",
+     "A força vem do tronco, não do braço.",
+     "Cuidado com a cabeça da fíbula: é dolorosa para o paciente."
+    ]
+   },
+   {
+    "id": "m3a4",
+    "dur": 13,
+    "t": "Cuidado com a cabeça da fíbula",
+    "d": "Com o paciente sentado, onde não aplicar pressão.",
+    "k": [
+     "Paciente sentado também permite a técnica.",
+     "Atenção à cabeça da fíbula durante o deslizamento."
+    ]
+   },
+   {
+    "id": "m3a5",
+    "dur": 81.7,
+    "t": "Tibial anterior e fibular longo",
+    "d": "Pontas dos dedos, profundidade gradual e o tronco fazendo o trabalho.",
+    "k": [
+     "Dedos afastados = área maior; juntos = área menor.",
+     "Quem vai é o tronco, não o braço — senão você cansa no primeiro dia.",
+     "O tecido tem que ceder para você ganhar profundidade, principalmente após uma corrida.",
+     "Apertou, amassou, segue amassando."
+    ]
+   },
+   {
+    "id": "m3a1",
+    "dur": 73.1,
+    "t": "Patela: mobilidade e tração da pele",
+    "d": "Mobilizar a região tracionando a pele, sem apoiar sobre a patela, e o posicionamento de lado para os adutores.",
+    "k": [
+     "Você não traciona a patela: traciona a pele.",
+     "A mão não fica sobre a patela.",
+     "Depois dá para fazer uma rotação.",
+     "Para os adutores, coloque o paciente de lado e posicione a perna — sem ficar segurando o paciente. Região muito sensível."
+    ]
+   }
+  ]
+ },
+ {
+  "t": "Coxa e quadril",
+  "d": "Adutores, lateral da coxa e rotadores, com técnicas de deslizamento e contrai-relaxa.",
+  "a": [
+   {
+    "id": "m2a1",
+    "dur": 38,
+    "t": "Adutores: aperta e desliza",
+    "d": "Com o adutor livre, a mão segura, aperta e desliza.",
+    "k": [
+     "Posicione a perna para deixar o adutor livre.",
+     "Não é com o cotovelo: é com a mão.",
+     "Segura, aperta e desliza."
+    ]
+   },
+   {
+    "id": "m2a2",
+    "dur": 73.2,
+    "t": "Lateral da coxa em decúbito lateral",
+    "d": "Posicionamento do paciente de lado e deslizamento com tenar e hipotenar em direção ao trocânter.",
+    "k": [
+     "O pé do paciente apoia a perna; o joelho fica na marca.",
+     "Região muito desconfortável: há um retináculo que segura o ventre muscular.",
+     "Use a região tenar e hipotenar e deslize em direção ao trocânter.",
+     "Calma, devagar: chegou no osso, desce."
+    ]
+   },
+   {
+    "id": "m2a3",
+    "dur": 16.9,
+    "t": "Prática guiada: corrigindo a direção",
+    "d": "Um aluno executa a técnica e o professor corrige em tempo real.",
+    "k": [
+     "O sentido é sempre para fora, para a lateral.",
+     "Vem descendo e vai em direção ao ponto indicado."
+    ]
+   },
+   {
+    "id": "m2a4",
+    "dur": 57.5,
+    "t": "Rotadores do quadril: contrai-relaxa",
+    "d": "Ganhar rotação com contração isométrica, relaxamento e novo ganho de amplitude.",
+    "k": [
+     "Na rotação interna o pé vai para fora, mas o fêmur vai para dentro.",
+     "Estabilize e peça a contração: “joga o pé pra dentro” — um, dois, três.",
+     "Soltou, relaxou, ganhou amplitude. Repita.",
+     "O efeito é no fuso muscular: estiramento que relaxa o fuso."
+    ]
+   }
+  ]
+ },
+ {
+  "t": "Lombar e pelve",
+  "d": "Quadrado lombar e sacroilíaca, usando a respiração do paciente.",
+  "a": [
+   {
+    "id": "m4a1",
+    "dur": 10.7,
+    "t": "Quadrado lombar com respiração",
+    "d": "Tração sustentada sincronizada com a respiração.",
+    "k": [
+     "Pegue e peça para respirar.",
+     "Tracione na expiração.",
+     "Não perca a tração entre uma respiração e outra."
+    ]
+   },
+   {
+    "id": "m4a2",
+    "dur": 83,
+    "t": "Sacroilíaca: teste e mobilização",
+    "d": "Verificar a resposta da articulação e mobilizar com a respiração, trabalhando a tensão dos ligamentos.",
+    "k": [
+     "Teste: com a compressão, dói ou alivia?",
+     "Se doer, empurre o lado contrário para aliviar.",
+     "Puxa o ar sem deixar o sacro subir; solta o ar e joga o peso.",
+     "O ligamento gera tensão: não deixe a tensão vencer — assim você libera a articulação."
+    ]
+   }
+  ]
+ }
+];
+
+const L=[];M.forEach((m,mi)=>m.a.forEach((a,ai)=>L.push({...a,mi,ai})));
+const fmt=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const mins=s=>Math.round(s/60)+' min';
+const $=id=>document.getElementById(id);
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem('curso-rafael-done')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('curso-rafael-done',JSON.stringify([...done]))}catch(e){}};
+let cur=0,openM=0,showAll=false;
+$('tot').textContent=mins(L.reduce((s,a)=>s+a.dur,0));
+$('nm').textContent=M.length;$('na').textContent=L.length;
+const chev='<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const tick='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#062014" stroke-width="3.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function side(){
+ let n=0;
+ $('side').innerHTML=M.map((m,mi)=>{const dn=m.a.filter(a=>done.has(a.id)).length;
+  return `<div class="ens ${openM===mi?'open':''} ${L[cur].mi===mi?'cur':''} ${dn===m.a.length?'full':''}"><button class="eh" data-m="${mi}" aria-expanded="${openM===mi}"><span class="num">${dn===m.a.length?'✓':mi+1}</span><span>${m.t}<small>${dn}/${m.a.length} aulas · ${mins(m.a.reduce((s,a)=>s+a.dur,0))}</small></span>${chev}</button><ol class="ls">${m.a.map(a=>{const i=n++;return `<li><a href="#${a.id}" class="${i===cur?'on':''} ${done.has(a.id)?'ok':''}" ${i===cur?'aria-current="true"':''}><span class="st">${tick}</span><span>${a.t}</span><span class="d">${fmt(a.dur)}</span></a></li>`}).join('')}</ol></div>`}).join('');
+ const p=Math.round(done.size/L.length*100);
+ $('pct').textContent=p+'% concluído';$('pbar').style.width=p+'%';
+}
+$('side').addEventListener('click',e=>{const b=e.target.closest('.eh');if(!b)return;const m=+b.dataset.m;openM=openM===m?-1:m;side()});
+function keys(){const k=L[cur].k,lim=3,list=showAll?k:k.slice(0,lim);
+ $('keys').innerHTML=list.map(x=>`<li>${x}</li>`).join('');
+ const mb=$('more');mb.hidden=k.length<=lim;mb.textContent=showAll?'Mostrar menos':'Ver mais '+(k.length-lim)}
+$('more').onclick=()=>{showAll=!showAll;keys()};
+function show(i,play){
+ cur=Math.max(0,Math.min(L.length-1,i));const a=L[cur],v=$('vid');openM=a.mi;showAll=false;
+ v.src='aulas/'+a.id+'.mp4';v.poster='aulas/'+a.id+'.jpg';
+ $('kE').textContent='Ensinamento '+(a.mi+1);$('kA').textContent='Aula '+(a.ai+1)+' de '+M[a.mi].a.length;
+ $('ttl').textContent=a.t;$('dsc').textContent=a.d;keys();
+ $('prev').disabled=cur===0;$('next').disabled=cur===L.length-1;
+ $('nextT').textContent=cur<L.length-1?L[cur+1].t:'Você chegou ao fim';
+ const m=$('mark'),ok=done.has(a.id);m.classList.toggle('on',ok);m.innerHTML=ok?'✓ Assistida':'Marcar como assistida';m.setAttribute('aria-pressed',ok);
+ side();
+ const on=document.querySelector('.ls a.on');if(on&&window.innerWidth>960)on.scrollIntoView({block:'nearest'});
+ if(play){const p=v.play();if(p)p.catch(()=>{})}
+}
+function tab(which){const c=which==='c';$('tab-c').setAttribute('aria-selected',c);$('tab-s').setAttribute('aria-selected',!c);$('p-c').hidden=!c;$('p-s').hidden=c}
+$('tab-c').onclick=()=>{tab('c');if(location.hash==='#sobre')location.hash=L[cur].id};$('tab-s').onclick=()=>{tab('s');$('vid').pause()};
+function route(play){if(location.hash==='#sobre'){tab('s');show(cur,false);return}tab('c');const i=L.findIndex(a=>'#'+a.id===location.hash);show(i<0?0:i,play)}
+window.addEventListener('hashchange',()=>route(true));
+$('prev').onclick=()=>{location.hash=L[cur-1].id};
+$('next').onclick=()=>{location.hash=L[cur+1].id};
+$('mark').onclick=()=>{const id=L[cur].id;done.has(id)?done.delete(id):done.add(id);save();show(cur,false)};
+$('vid').addEventListener('ended',()=>{done.add(L[cur].id);save();if($('auto').checked&&cur<L.length-1)location.hash=L[cur+1].id;else show(cur,false)});
+document.addEventListener('keydown',e=>{if(!e.altKey)return;if(e.key==='ArrowRight'&&cur<L.length-1)location.hash=L[cur+1].id;if(e.key==='ArrowLeft'&&cur>0)location.hash=L[cur-1].id});
+route(false);
+}
+</script>
+</body>
+</html>
